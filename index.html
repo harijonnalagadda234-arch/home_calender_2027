@@ -90,10 +90,8 @@ section{margin:22px auto 34px;max-width:1200px;padding:14px;background:#fff;bord
         .then(file=>{ if(file) showPhoto(header,file); })
         .catch(error=>console.error("Could not load saved calendar photo:",error));
 
-      // Clicking anywhere on the month banner opens the device photo picker.
-      header.addEventListener("click",event=>{
-        if(event.target !== picker) picker.click();
-      });
+      // The file input is already inside the label. Native label activation
+      // opens the picker; do not call picker.click() again (double picker issue).
 
       picker.addEventListener("change",()=>{
         const file = picker.files && picker.files[0];
@@ -103,11 +101,12 @@ section{margin:22px auto 34px;max-width:1200px;padding:14px;background:#fff;bord
           picker.value = "";
           return;
         }
+        // Display the selected image immediately; persistence follows.
+        showPhoto(header,file);
         storeRequest("readwrite",store=>store.put(file,monthKey))
-          .then(()=>showPhoto(header,file))
           .catch(error=>{
             console.error("Could not save calendar photo:",error);
-            alert("ఫోటో save కాలేదు. మళ్లీ ప్రయత్నించండి.");
+            alert("ఫోటో కనిపిస్తుంది, కానీ save కాలేదు. Browser storage settings check చేయండి.");
           })
           .finally(()=>{ picker.value = ""; });
       });
