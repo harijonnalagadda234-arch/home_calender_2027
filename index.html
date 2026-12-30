@@ -73,7 +73,7 @@ section{margin:22px auto 34px;max-width:1200px;padding:14px;background:#fff;bord
     }
     const url = URL.createObjectURL(file);
     header.dataset.personalPhotoUrl = url;
-    header.style.backgroundImage = 'url("' + url + '")';
+    header.style.setProperty("background-image", 'url("' + url + '")', "important");
     header.style.backgroundPosition = "center";
     header.style.backgroundSize = "cover";
   }
